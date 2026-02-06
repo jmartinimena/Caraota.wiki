@@ -32,13 +32,13 @@ using Caraota.NET.Infrastructure.Interception;
 using MapleInterceptor interceptor = new();
 
 // --- Suscripción a Eventos de Ciclo de Vida ---
-interceptor.ErrorOccurred += OnException;
+interceptor.ErrorOcurred += OnException;
 interceptor.HandshakeReceived += OnHandshake;
-interceptor.SessionMonitor.OnDisconnected += OnDisconnected;
+interceptor.SessionMonitor.Disconnected += OnDisconnected;
 
 // --- Suscripción al Flujo de Paquetes (Criptografía ya resuelta) ---
-interceptor.PacketDispatcher.OnOutgoing += OnOutgoingPacket;
-interceptor.PacketDispatcher.OnIncoming += OnIncomingPacket;
+interceptor.PacketDispatcher.OutgoingReceived += OnOutgoingReceived;
+interceptor.PacketDispatcher.IncomingReceived += OnIncomingReceived;
 
 // Inicio de la escucha en el puerto del Game Server (ej: 7575)
 interceptor.StartListening(port: 7575);
@@ -91,7 +91,7 @@ Task OnHandshake(HandshakeEventArgs args)
     return Task.CompletedTask;
 }
 
-Task OnOutgoingPacket(MaplePacketEventArgs args)
+Task OnOutgoingReceived(MaplePacketEventArgs args)
 {
     // Verificamos si el paquete es original o inyectado/modificado
     if (args.Hijacked)
@@ -108,7 +108,7 @@ Task OnOutgoingPacket(MaplePacketEventArgs args)
     return Task.CompletedTask;
 }
 
-Task OnIncomingPacket(MaplePacketEventArgs args)
+Task OnIncomingReceived(MaplePacketEventArgs args)
 {
     if (args.Hijacked)
     {
