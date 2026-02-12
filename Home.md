@@ -144,3 +144,5 @@ void OnOutGeneralChat(MaplePacketEventArgs args)
     });
 }
 #endregion
+
+<img width="803" height="628" alt="{58FAF25A-0FAE-4519-BBBE-6CF04B385892}" src="https://github.com/user-attachments/assets/224563b8-5739-4674-abac-bbedb4f59df7" />
