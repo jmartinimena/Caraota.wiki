@@ -12,7 +12,7 @@ The `MapleInterceptor` is the core orchestrator of the **Caraota.NET** suite. It
 
 ## 💻 Example Code
 
-Below is a base implementation for a console application that monitors MapleStory traffic.
+Below is a base implementation for a console application (.NET 10) that monitors MapleStory traffic.
 
 ```csharp
 using Caraota.NET.Common.Events;
