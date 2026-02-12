@@ -149,6 +149,6 @@ public class PacketHandlers
 }
 ```
 
-<img width="800" height="600" alt="{EEDD2F59-C120-4AF4-8F8B-B1DEAFBB5BB4}" src="https://github.com/user-attachments/assets/62c7891e-32de-4c34-a9b4-603f7e3c9487" />
+<img width="802" height="604" alt="{EEDD2F59-C120-4AF4-8F8B-B1DEAFBB5BB4}" src="https://github.com/user-attachments/assets/95c9d036-154e-4643-aff7-5f2b34e60d53" />
 
 
