@@ -12,8 +12,8 @@ The `MapleInterceptor` is the core orchestrator of the **Caraota.NET** suite. It
 
 ## 💻 Example Code
 
-While this library is compatible with any .NET 10 application—not just console apps—I have chosen to provide a console-based example for the sake of simplicity.
-Below is a base implementation for a console application (.NET 10) that monitors MapleStory traffic.
+While this library is compatible with any **.NET 10** application—not just console apps—I have chosen to provide a console-based example for the sake of simplicity.
+Below is a base implementation for a console application that monitors MapleStory traffic.
 
 ```csharp
 using Caraota.NET.Common.Events;
