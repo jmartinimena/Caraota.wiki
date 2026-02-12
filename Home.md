@@ -17,6 +17,7 @@ Below is a base implementation for a console application that monitors MapleStor
 
 ```csharp
 using Caraota.NET.Common.Events;
+using Caraota.NET.Common.Attributes;
 using Caraota.NET.Infrastructure.TCP;
 using Caraota.NET.Infrastructure.Interception;
 
