@@ -32,8 +32,9 @@ interceptor.SessionMonitor.Disconnected += OnDisconnected;
 interceptor.Outgoing.Received += OnOutgoingReceived;
 interceptor.Incoming.Received += OnIncomingReceived;
 
-// Register a specific handler for an Opcode (46 = General Chat in v62)
-interceptor.Outgoing.Register(46, OnOutGeneralChat);
+// Scans the provided class for methods decorated with [Outgoing] or [Incoming] attributes.
+// This replaces manual registration and uses high-speed delegates for execution.
+interceptor.SetHandlers<PacketHandlers>();
 
 // Start filtering traffic on specific MapleStory Channel ports
 // This uses the custom PortRange indexer for clean configuration
@@ -125,15 +126,17 @@ void OnIncomingReceived(MaplePacketEventArgs args)
 }
 
 /// <summary>
-/// Example of an Opcode-specific handler for real-time data mining.
+/// Decoupled Logic Container.
+/// Methods must match the (MaplePacketEventArgs args) signature.
 /// </summary>
-void OnOutGeneralChat(MaplePacketEventArgs args)
+public class PacketHandlers
 {
-    // Since packet handlers are executed synchronously within the interception pipeline, 
-    // you are currently operating on the primary stream thread. To avoid stalling the network stack, 
-    // always offload blocking operations (such as I/O, database writes, or heavy parsing) to a Task
-    Task.Run(() => 
+    // [Outgoing(46)] maps this method to the General Chat opcode (0x2E).
+    // The engine binds this via a static delegate for zero-overhead invocation.
+    [Outgoing(46)]
+    public static void OnOutGeneralChat(MaplePacketEventArgs args)
     {
+        // Using PacketReader for non-destructive payload parsing
         var reader = args.Packet.GetReader();
         string message = reader.ReadString();
 
@@ -141,9 +144,8 @@ void OnOutGeneralChat(MaplePacketEventArgs args)
         Console.WriteLine($"Message detected: {message}");
         Console.WriteLine(new string('=', 32));
         Console.ResetColor();
-    });
+    }
 }
-#endregion
 ```
 
 <img width="800" height="602" alt="image" src="https://github.com/user-attachments/assets/3c78ae23-b50e-4a91-b9d2-52c933a015d2" />
