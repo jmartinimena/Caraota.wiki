@@ -27,7 +27,6 @@ using MapleInterceptor interceptor = new();
 // Subscribe to global system events
 interceptor.ErrorOcurred += OnException;
 interceptor.HandshakeReceived += OnHandshake; // Triggered on initial connection or IV reset
-interceptor.SessionMonitor.Disconnected += OnDisconnected;
 
 // Subscribe to generic traffic streams (Post-Decryption)
 interceptor.Outgoing.Received += OnOutgoingReceived;
@@ -78,16 +77,6 @@ void OnHandshake(HandshakeEventArgs args)
     Console.WriteLine($"Incoming[{args.Opcode}] -> {Convert.ToHexString(args.Payload.ToArray())}");
     Console.WriteLine(new string('=', 32));
     Console.ResetColor();
-}
-
-void OnDisconnected()
-{
-    Console.ForegroundColor = ConsoleColor.Red;
-    Console.WriteLine("Disconnected...");
-    Console.WriteLine(new string('=', 32));
-    Console.ResetColor();
-
-    StartMessage();
 }
 
 /// <summary>
