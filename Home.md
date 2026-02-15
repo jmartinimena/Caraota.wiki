@@ -69,7 +69,7 @@ void OnException(Exception e)
 /// Fires when the server sends the Handshake packet. 
 /// Essential for synchronizing the Shanda/AES IV vectors.
 /// </summary>
-void OnHandshake(HandshakeEventArgs args)
+void OnHandshake(HandshakePacketViewEventArgs args)
 {
     Console.ForegroundColor = ConsoleColor.Yellow;
     Console.WriteLine($"[{args.FormattedTime}]");
