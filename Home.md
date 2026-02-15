@@ -84,12 +84,6 @@ void OnHandshake(HandshakePacketViewEventArgs args)
 /// </summary>
 void OnOutgoingReceived(MaplePacketEventArgs args)
 {
-    if (args.Hijacked) // Check if the packet was modified by another handler
-    {
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine("[Hijacked]");
-    }
-
     Console.ForegroundColor = ConsoleColor.Blue;
     Console.WriteLine($"[{args.Packet.FormattedTime}({args.Packet.IVStr})]");
     Console.WriteLine($"Outgoing[{args.Packet.Opcode}] -> {args.Packet.ToHexString()}");
@@ -102,12 +96,6 @@ void OnOutgoingReceived(MaplePacketEventArgs args)
 /// </summary>
 void OnIncomingReceived(MaplePacketEventArgs args)
 {
-    if (args.Hijacked)
-    {
-        Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine("[Hijacked]");
-    }
-
     Console.ForegroundColor = ConsoleColor.Magenta;
     Console.WriteLine($"[{args.Packet.FormattedTime}({args.Packet.IVStr})]");
     Console.WriteLine($"Incoming[{args.Packet.Opcode}] -> {args.Packet.ToHexString()}");
