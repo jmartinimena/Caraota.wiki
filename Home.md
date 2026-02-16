@@ -112,14 +112,12 @@ public class PacketHandlers
     // [Outgoing(46)] maps this method to the General Chat opcode (0x2E).
     // The engine binds this via a static delegate for zero-overhead invocation.
     [Outgoing(46)]
-    public static void OnOutGeneralChat(MaplePacketEventArgs args)
+    public static void OnOutGeneralChat(ref MaplePacketView packet)
     {
-        // Using PacketReader for non-destructive payload parsing
-        var reader = args.Packet.GetReader();
-        string message = reader.ReadString();
+        string msg = packet.ReadString();
 
         Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine($"Message detected: {message}");
+        Console.WriteLine($"Message detected: {msg}");
         Console.WriteLine(new string('=', 32));
         Console.ResetColor();
     }
